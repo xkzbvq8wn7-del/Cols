@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Col Collection</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Barlow:wght@400;500;600&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --slate:#16242C;
+  --slate-2:#1E323C;
+  --slate-3:#2A414C;
+  --enamel:#ECEFEA;
+  --enamel-dim:#D6DCD5;
+  --ink:#121B20;
+  --red:#C8102E;
+  --red-dim:#8E1226;
+  --sign:#1D4E89;
+  --sage:#93A596;
+  --radius:3px;
+  --pad:clamp(16px,4vw,40px);
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:var(--slate);
+  background-image:
+    radial-gradient(ellipse at 20% -10%, #26414D 0%, transparent 60%),
+    radial-gradient(ellipse at 90% 0%, #1F3742 0%, transparent 55%);
+  background-attachment:fixed;
+  color:var(--enamel);
+  font-family:"Barlow",system-ui,-apple-system,sans-serif;
+  font-size:16px;
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+.wrap{max-width:1180px;margin:0 auto;padding:0 var(--pad) 72px;}
+
+/* ---------- masthead ---------- */
+.eyebrow{
+  font-family:"Barlow Condensed",sans-serif;
+  text-transform:uppercase;letter-spacing:.22em;font-weight:600;font-size:13px;
+  color:var(--sage);margin:0;
+}
+.masthead{padding:clamp(36px,7vw,72px) 0 20px;}
+h1{
+  font-family:"Fraunces","Georgia",serif;
+  font-weight:700;
+  font-size:clamp(34px,6.2vw,62px);
+  line-height:1.02;
+  letter-spacing:-.015em;
+  margin:12px 0 0;
+  max-width:16ch;
+}
+h1 em{font-style:normal;color:var(--red);}
+.lede{max-width:52ch;color:#B9C4BC;margin:14px 0 0;font-size:17px;}
+
+/* ---------- skyline ---------- */
+.range{margin:26px 0 0;border-top:1px solid var(--slate-3);border-bottom:1px solid var(--slate-3);padding:10px 0 4px;}
+.range svg{display:block;width:100%;height:clamp(96px,20vw,190px);overflow:visible;}
+.peak{cursor:pointer;transition:fill .35s ease,stroke .2s ease;}
+.peak-out{fill:none;stroke:#4A6472;stroke-width:2;vector-effect:non-scaling-stroke;}
+.peak-in{fill:var(--red);stroke:#E6294A;stroke-width:2;vector-effect:non-scaling-stroke;}
+.peak:hover,.peak:focus-visible{stroke:var(--enamel);outline:none;}
+.range-note{
+  font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.14em;
+  font-size:12px;color:var(--sage);min-height:18px;display:flex;justify-content:space-between;gap:12px;
+}
+.range-note b{color:var(--enamel);font-weight:600;letter-spacing:.1em;}
+
+/* ---------- tally ---------- */
+.tally{display:flex;flex-wrap:wrap;gap:8px 0;margin:24px 0 6px;}
+.tally div{flex:1 1 150px;border-left:2px solid var(--red);padding:2px 14px;}
+.tally .n{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:clamp(28px,4.6vw,40px);line-height:1;font-variant-numeric:tabular-nums;}
+.tally .l{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.16em;font-size:11.5px;color:var(--sage);}
+
+/* ---------- controls ---------- */
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:26px 0 22px;
+  position:sticky;top:0;z-index:20;background:rgba(22,36,44,.94);backdrop-filter:blur(6px);
+  padding:12px 0;border-bottom:1px solid var(--slate-3);}
+input[type=search],input[type=text],input[type=date],input[type=number]{
+  font-family:"Barlow",sans-serif;font-size:15px;color:var(--enamel);
+  background:var(--slate-2);border:1px solid var(--slate-3);border-radius:var(--radius);
+  padding:8px 11px;
+}
+input::placeholder{color:#7A8C82;}
+input:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--red);outline-offset:2px;}
+#q{flex:1 1 190px;min-width:0;}
+.chip{
+  font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.12em;font-size:12.5px;font-weight:600;
+  background:transparent;color:var(--sage);border:1px solid var(--slate-3);border-radius:99px;
+  padding:6px 13px;cursor:pointer;white-space:nowrap;transition:.15s;
+}
+.chip:hover{color:var(--enamel);border-color:var(--sage);}
+.chip[aria-pressed=true]{background:var(--enamel);color:var(--ink);border-color:var(--enamel);}
+.chip.only[aria-pressed=true]{background:var(--red);color:#fff;border-color:var(--red);}
+.chipbar{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;flex:1 1 100%;scrollbar-width:thin;}
+
+/* ---------- region + grid ---------- */
+.region{margin:34px 0 14px;display:flex;align-items:baseline;gap:12px;}
+.region h2{
+  font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.2em;
+  font-size:15px;font-weight:600;margin:0;color:var(--enamel);
+}
+.region .rule{flex:1;height:1px;background:var(--slate-3);}
+.region .cnt{font-family:"Barlow Condensed",sans-serif;font-size:14px;color:var(--sage);font-variant-numeric:tabular-nums;}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:14px;}
+
+/* ---------- the plaque (signature element) ---------- */
+.plaque{
+  background:var(--enamel);color:var(--ink);border-radius:var(--radius);
+  padding:0 0 12px;position:relative;overflow:hidden;
+  box-shadow:0 1px 0 rgba(255,255,255,.5) inset, 0 6px 18px rgba(0,0,0,.28);
+  display:flex;flex-direction:column;
+  transition:transform .18s ease;
+}
+.plaque:hover{transform:translateY(-2px);}
+.plaque.done{background:var(--enamel);}
+.plaque.flash{animation:flash .7s ease;}
+@keyframes flash{0%{box-shadow:0 0 0 0 rgba(200,16,46,.8),0 6px 18px rgba(0,0,0,.28);}100%{box-shadow:0 0 0 14px rgba(200,16,46,0),0 6px 18px rgba(0,0,0,.28);}}
+.band{
+  background:var(--red);color:#fff;padding:5px 12px;
+  font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.16em;
+  font-size:11px;font-weight:600;display:flex;justify-content:space-between;gap:8px;
+}
+.band .flag{letter-spacing:0;}
+.pname{
+  font-family:"Barlow Condensed",sans-serif;font-weight:700;text-transform:uppercase;
+  font-size:clamp(19px,2.4vw,23px);line-height:1.05;letter-spacing:.01em;margin:12px 12px 0;
+}
+.pside{font-family:"Barlow",sans-serif;font-size:13px;color:#5A6B62;margin:3px 12px 0;}
+.stats{display:flex;margin:12px 12px 0;border-top:1px solid #C6CDC4;border-bottom:1px solid #C6CDC4;}
+.stats div{flex:1;padding:7px 0;text-align:center;border-right:1px solid #C6CDC4;}
+.stats div:last-child{border-right:0;}
+.stats .v{font-family:"Barlow Condensed",sans-serif;font-weight:700;font-size:19px;line-height:1;font-variant-numeric:tabular-nums;}
+.stats .k{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:9.5px;color:#6C7C72;margin-top:3px;}
+.ramp{margin:10px 12px 0;}
+.ramp svg{display:block;width:100%;height:26px;}
+.act{margin:12px 12px 0;display:flex;gap:8px;align-items:center;}
+.mark{
+  flex:1;font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.14em;
+  font-size:13px;font-weight:600;padding:9px 10px;cursor:pointer;border-radius:var(--radius);
+  background:var(--ink);color:var(--enamel);border:1px solid var(--ink);transition:.15s;
+}
+.mark:hover{background:var(--red);border-color:var(--red);}
+.done .mark{background:transparent;color:var(--red);border:1px solid var(--red);}
+.done .mark:hover{background:var(--red);color:#fff;}
+.log{margin:10px 12px 0;display:flex;gap:8px;}
+.log input{background:#fff;border:1px solid #C6CDC4;color:var(--ink);font-size:13px;padding:6px 8px;border-radius:var(--radius);}
+.log input[type=date]{flex:0 0 auto;}
+.log input[type=text]{flex:1;min-width:0;}
+.dots{position:absolute;top:38px;right:10px;width:52px;height:52px;opacity:.9;pointer-events:none;}
+.del{background:none;border:0;color:#8B9A90;font-size:18px;line-height:1;cursor:pointer;padding:4px 6px;}
+.del:hover{color:var(--red);}
+
+/* ---------- add form + footer ---------- */
+.add{margin:40px 0 0;border:1px dashed var(--slate-3);border-radius:var(--radius);padding:16px;}
+.add h3{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.18em;font-size:13px;margin:0 0 10px;color:var(--sage);font-weight:600;}
+.add form{display:flex;flex-wrap:wrap;gap:8px;}
+.add input[name=name]{flex:2 1 200px;}
+.add input[name=side]{flex:2 1 160px;}
+.add input[type=number]{flex:1 1 88px;}
+.addbtn{font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.14em;font-weight:600;font-size:13px;
+  background:var(--enamel);color:var(--ink);border:0;border-radius:var(--radius);padding:9px 16px;cursor:pointer;}
+.addbtn:hover{background:#fff;}
+footer{margin-top:44px;padding-top:16px;border-top:1px solid var(--slate-3);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:11.5px;color:#6D7F75;}
+.reset{background:none;border:0;color:#6D7F75;font:inherit;cursor:pointer;text-transform:uppercase;}
+.reset:hover{color:var(--red);}
+.empty{color:var(--sage);font-size:15px;padding:20px 0;}
+.status{position:fixed;left:50%;transform:translateX(-50%);bottom:18px;background:var(--enamel);color:var(--ink);
+  font-family:"Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:600;
+  padding:8px 16px;border-radius:99px;opacity:0;transition:opacity .3s;pointer-events:none;z-index:50;}
+.status.show{opacity:1;}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="masthead">
+    <p class="eyebrow" id="eyebrow">Loading the collection…</p>
+    <h1>Mark the climbs you have <em>actually</em> ridden.</h1>
+    <p class="lede">Every peak in the range below is one climb, drawn to its own height and length. Fill them in as you go.</p>
+  </header>
+
+  <section class="range" aria-label="Your climbs drawn as a mountain range">
+    <svg id="skyline" role="img" aria-label="Silhouette of all climbs; filled peaks are ones you have ridden"></svg>
+    <div class="range-note">
+      <span id="hoverName">Hover a peak to name it</span>
+      <span id="rangeTotal"></span>
+    </div>
+  </section>
+
+  <section class="tally" id="tally"></section>
+
+  <div class="controls">
+    <input type="search" id="q" placeholder="Search a climb…" aria-label="Search climbs">
+    <button class="chip only" id="onlyLeft" aria-pressed="false">Not ridden yet</button>
+    <div class="chipbar" id="chips"></div>
+  </div>
+
+  <main id="list"></main>
+
+  <section class="add">
+    <h3>Add a climb of your own</h3>
+    <form id="addForm">
+      <input name="name" type="text" placeholder="Climb name" required>
+      <input name="side" type="text" placeholder="Side or start town">
+      <input name="km" type="number" step="0.1" min="0.1" placeholder="km" required>
+      <input name="pct" type="number" step="0.1" min="0.1" placeholder="avg %" required>
+      <input name="alt" type="number" step="1" min="0" placeholder="summit m" required>
+      <button class="addbtn" type="submit">Add to list</button>
+    </form>
+  </section>
+
+  <footer>
+    <span id="foot"></span>
+    <span>
+      <button class="reset" id="backup">Back up marks</button> ·
+      <button class="reset" id="restore">Restore</button> ·
+      <button class="reset" id="reset">Clear all marks</button>
+    </span>
+  </footer>
+  <input type="file" id="restoreFile" accept="application/json" hidden>
+</div>
+<div class="status" id="status"></div>
+
+<script>
+/* ============ the list ============ */
+const CLIMBS = [
+ // Alps — France
+ ["ventoux-bedoin","Mont Ventoux","from Bédoin",21.4,7.5,1912,"Alps — France","🇫🇷"],
+ ["ventoux-malaucene","Mont Ventoux","from Malaucène",21.2,7.2,1912,"Alps — France","🇫🇷"],
+ ["ventoux-sault","Mont Ventoux","from Sault",26.0,4.4,1912,"Alps — France","🇫🇷"],
+ ["alpe-dhuez","Alpe d'Huez","21 hairpins from Bourg-d'Oisans",13.8,8.1,1850,"Alps — France","🇫🇷"],
+ ["galibier-valloire","Col du Galibier","from Valloire",18.1,6.9,2642,"Alps — France","🇫🇷"],
+ ["galibier-lautaret","Col du Galibier","from the Lautaret",8.5,6.9,2642,"Alps — France","🇫🇷"],
+ ["telegraphe","Col du Télégraphe","from Saint-Michel",11.9,7.1,1566,"Alps — France","🇫🇷"],
+ ["croix-de-fer","Col de la Croix de Fer","from Saint-Jean-de-Maurienne",29.0,5.2,2067,"Alps — France","🇫🇷"],
+ ["glandon","Col du Glandon","from La Chambre",21.7,6.9,1924,"Alps — France","🇫🇷"],
+ ["madeleine","Col de la Madeleine","from La Chambre",19.2,7.9,2000,"Alps — France","🇫🇷"],
+ ["izoard","Col d'Izoard","from Briançon",19.0,6.0,2360,"Alps — France","🇫🇷"],
+ ["bonette","Cime de la Bonette","from Jausiers",24.0,6.6,2802,"Alps — France","🇫🇷"],
+ ["agnel","Col Agnel","from Guillestre",20.5,6.6,2744,"Alps — France","🇫🇷"],
+ ["iseran","Col de l'Iseran","from Bourg-Saint-Maurice",47.5,4.1,2770,"Alps — France","🇫🇷"],
+ ["loze","Col de la Loze","from Méribel",21.5,7.8,2304,"Alps — France","🇫🇷"],
+ ["joux-plane","Col de Joux Plane","from Samoëns",11.6,8.5,1691,"Alps — France","🇫🇷"],
+ ["colombiere","Col de la Colombière","from Le Grand-Bornand",16.3,6.8,1618,"Alps — France","🇫🇷"],
+ ["grand-colombier","Col du Grand Colombier","from Culoz",18.3,7.1,1501,"Alps — France","🇫🇷"],
+ ["vars","Col de Vars","from Guillestre",19.0,5.7,2109,"Alps — France","🇫🇷"],
+ ["montvernier","Lacets de Montvernier","17 stacked hairpins",3.4,8.2,782,"Alps — France","🇫🇷"],
+ ["sarenne","Col de Sarenne","from Le Freney-d'Oisans",15.4,7.0,1999,"Alps — France","🇫🇷"],
+ ["roselend","Cormet de Roselend","from Beaufort",19.8,6.0,1968,"Alps — France","🇫🇷"],
+ ["col-du-pre","Col du Pré","from Beaufort",12.6,7.7,1748,"Alps — France","🇫🇷"],
+ ["aravis","Col des Aravis","from Flumet",11.4,5.0,1487,"Alps — France","🇫🇷"],
+ ["saisies","Col des Saisies","from Flumet",14.6,5.4,1650,"Alps — France","🇫🇷"],
+ ["turini","Col de Turini","from Sospel",14.8,7.2,1604,"Alps — France","🇫🇷"],
+ ["braus","Col de Braus","from L'Escarène",10.0,6.6,1002,"Alps — France","🇫🇷"],
+ ["madone","Col de la Madone","Merckx's old test climb",12.8,6.7,925,"Alps — France","🇫🇷"],
+ ["eze","Col d'Èze","from Nice",9.6,5.0,507,"Alps — France","🇫🇷"],
+ // Pyrenees
+ ["tourmalet-luz","Col du Tourmalet","from Luz-Saint-Sauveur",19.0,7.4,2115,"Pyrenees","🇫🇷"],
+ ["tourmalet-campan","Col du Tourmalet","from Sainte-Marie-de-Campan",17.2,7.4,2115,"Pyrenees","🇫🇷"],
+ ["aubisque","Col d'Aubisque","from Laruns",16.6,7.2,1709,"Pyrenees","🇫🇷"],
+ ["aspin","Col d'Aspin","from Arreau",12.0,6.5,1490,"Pyrenees","🇫🇷"],
+ ["peyresourde","Col de Peyresourde","from Bagnères-de-Luchon",13.2,7.0,1569,"Pyrenees","🇫🇷"],
+ ["portet","Col du Portet","from Saint-Lary-Soulan",16.0,8.7,2215,"Pyrenees","🇫🇷"],
+ ["hautacam","Hautacam","from Argelès-Gazost",13.6,7.8,1520,"Pyrenees","🇫🇷"],
+ ["luz-ardiden","Luz Ardiden","from Luz-Saint-Sauveur",13.3,7.4,1715,"Pyrenees","🇫🇷"],
+ ["plateau-beille","Plateau de Beille","from Les Cabannes",15.8,7.9,1780,"Pyrenees","🇫🇷"],
+ ["port-bales","Port de Balès","from Mauléon-Barousse",19.2,6.2,1755,"Pyrenees","🇫🇷"],
+ ["marie-blanque","Col de Marie-Blanque","from Escot",9.3,7.7,1035,"Pyrenees","🇫🇷"],
+ // Italy
+ ["stelvio-prato","Passo dello Stelvio","from Prato, 48 hairpins",24.3,7.4,2758,"Italy","🇮🇹"],
+ ["stelvio-bormio","Passo dello Stelvio","from Bormio",21.5,7.1,2758,"Italy","🇮🇹"],
+ ["gavia","Passo Gavia","from Ponte di Legno",17.3,7.9,2621,"Italy","🇮🇹"],
+ ["mortirolo","Passo del Mortirolo","from Mazzo",12.4,10.5,1852,"Italy","🇮🇹"],
+ ["zoncolan","Monte Zoncolan","from Ovaro",10.1,11.9,1730,"Italy","🇮🇹"],
+ ["finestre","Colle delle Finestre","gravel from Meana",18.6,9.2,2178,"Italy","🇮🇹"],
+ ["giau","Passo Giau","from Selva di Cadore",9.9,9.3,2236,"Italy","🇮🇹"],
+ ["pordoi","Passo Pordoi","from Arabba",9.2,6.9,2239,"Italy","🇮🇹"],
+ ["fedaia","Passo Fedaia","from Caprile",14.0,7.6,2057,"Italy","🇮🇹"],
+ ["tre-cime","Tre Cime di Lavaredo","from Misurina",7.2,7.6,2320,"Italy","🇮🇹"],
+ ["blockhaus","Blockhaus","from Roccamorice",13.6,8.4,1665,"Italy","🇮🇹"],
+ ["etna","Etna","from Nicolosi",27.0,6.2,1892,"Italy","🇮🇹"],
+ ["sormano","Muro di Sormano","the old wall",1.7,15.8,1124,"Italy","🇮🇹"],
+ ["ghisallo","Madonna del Ghisallo","from Bellagio",10.6,5.2,754,"Italy","🇮🇹"],
+ ["poggio","Poggio di Sanremo","the last one before the sea",3.7,3.7,160,"Italy","🇮🇹"],
+ // Switzerland & Austria
+ ["gotthard","Passo del San Gottardo","Tremola cobbles",13.0,7.6,2106,"Switzerland & Austria","🇨🇭"],
+ ["furka","Furkapass","from Oberwald",16.5,6.9,2429,"Switzerland & Austria","🇨🇭"],
+ ["grimsel","Grimselpass","from Innertkirchen",26.0,5.4,2164,"Switzerland & Austria","🇨🇭"],
+ ["nufenen","Nufenenpass","from Ulrichen",13.4,8.5,2478,"Switzerland & Austria","🇨🇭"],
+ ["susten","Sustenpass","from Innertkirchen",17.5,7.5,2224,"Switzerland & Austria","🇨🇭"],
+ ["grossglockner","Grossglockner Hochalpenstrasse","from Bruck",23.0,7.8,2504,"Switzerland & Austria","🇦🇹"],
+ ["kitzbuheler","Kitzbüheler Horn","from Kitzbühel",9.5,12.5,1670,"Switzerland & Austria","🇦🇹"],
+ // Spain & islands
+ ["angliru","Alto de l'Angliru","from La Vega",12.5,10.1,1573,"Spain & the islands","🇪🇸"],
+ ["covadonga","Lagos de Covadonga","from Cangas de Onís",12.5,7.2,1134,"Spain & the islands","🇪🇸"],
+ ["pandera","Sierra de la Pandera","from Valdepeñas de Jaén",8.2,9.5,1832,"Spain & the islands","🇪🇸"],
+ ["velefique","Alto de Velefique","from Velefique",13.2,6.4,1820,"Spain & the islands","🇪🇸"],
+ ["ezaro","Alto de Ézaro","straight out of the water",1.8,14.6,293,"Spain & the islands","🇪🇸"],
+ ["sa-calobra","Sa Calobra","from the sea, the knot included",9.9,7.0,668,"Spain & the islands","🇪🇸"],
+ ["puig-major","Puig Major","from Sóller",14.0,6.0,850,"Spain & the islands","🇪🇸"],
+ ["coll-soller","Coll de Sóller","from Bunyola",7.5,5.6,496,"Spain & the islands","🇪🇸"],
+ ["teide","Teide","from Vilaflor",19.0,5.5,2100,"Spain & the islands","🇪🇸"],
+ ["sa-batalla","Coll de sa Batalla","from Caimari",8.0,6.0,576,"Spain & the islands","🇪🇸"],
+ ["femenia","Coll de Femenia","from Pollença",6.5,5.6,515,"Spain & the islands","🇪🇸"],
+ ["rates","Coll de Rates","from Parcent",6.5,5.0,580,"Spain & the islands","🇪🇸"],
+ ["bernia","Port de Bèrnia","from Callosa",8.0,5.5,600,"Spain & the islands","🇪🇸"],
+ // Bergs and murs
+ ["cauberg","Cauberg","Valkenburg",1.2,5.8,130,"Bergs & murs","🇳🇱"],
+ ["vaalserberg","Vaalserberg","highest point in the Netherlands",2.3,5.0,323,"Bergs & murs","🇳🇱"],
+ ["keutenberg","Keutenberg","Schin op Geul",0.7,12.0,145,"Bergs & murs","🇳🇱"],
+ ["kwaremont","Oude Kwaremont","2.2 km of cobbles",2.2,4.0,96,"Bergs & murs","🇧🇪"],
+ ["paterberg","Paterberg","the short brutal one",0.4,12.9,84,"Bergs & murs","🇧🇪"],
+ ["koppenberg","Koppenberg","Melden",0.6,11.6,77,"Bergs & murs","🇧🇪"],
+ ["muur","Muur van Geraardsbergen","up to the Kapelmuur",1.1,9.3,110,"Bergs & murs","🇧🇪"],
+ ["huy","Mur de Huy","the Chemin des Chapelles",1.3,9.8,204,"Bergs & murs","🇧🇪"],
+ ["redoute","La Redoute","Remouchamps",2.0,8.9,320,"Bergs & murs","🇧🇪"],
+ // Beyond Europe
+ ["haleakala","Haleakalā","from the sea, Maui",58.0,5.6,3055,"Beyond Europe","🇺🇸"],
+ ["mauna-kea","Mauna Kea","from Hilo, gravel section",68.0,5.0,4207,"Beyond Europe","🇺🇸"],
+ ["lemmon","Mount Lemmon","from Tucson",40.0,4.9,2560,"Beyond Europe","🇺🇸"],
+ ["letras","Alto de Letras","from Mariquita",80.0,4.0,3679,"Beyond Europe","🇨🇴"]
+].map(c=>({id:c[0],name:c[1],side:c[2],km:c[3],pct:c[4],alt:c[5],region:c[6],flag:c[7]}));
+
+const REGIONS=[...new Set(CLIMBS.map(c=>c.region))];
+const KEY="colcollection:v1";
+
+/* Pre-filled from Strava ride history (Dec 2024 – Aug 2026).
+   Unmark anything that isn't right — it saves immediately. */
+const SEED={
+ "ventoux-bedoin":{date:"2026-08-06",note:"L'Étape du Tour Femmes"},
+ "ventoux-sault":{date:"2026-08-08",note:"check side — 51 km / 1267 m fits Sault"},
+ "alpe-dhuez":{date:"2025-08-23",note:"also via Villard-Reculas the day before"},
+ "sarenne":{date:"2025-08-22",note:""},
+ "madeleine":{date:"2025-08-18",note:""},
+ "loze":{date:"2025-08-17",note:"with heat training"},
+ "roselend":{date:"2025-08-19",note:""},
+ "col-du-pre":{date:"2025-08-19",note:""},
+ "aravis":{date:"2026-07-20",note:""},
+ "saisies":{date:"2026-07-20",note:""},
+ "turini":{date:"2026-05-16",note:""},
+ "braus":{date:"2026-05-15",note:""},
+ "madone":{date:"2026-05-15",note:""},
+ "eze":{date:"2026-05-15",note:""},
+ "furka":{date:"2025-07-11",note:"Oberwald–Gletsch side"},
+ "nufenen":{date:"2025-07-11",note:"climbed from Airolo"},
+ "gotthard":{date:"2025-07-11",note:"Tremola cobbles"},
+ "teide":{date:"2026-01-04",note:"south side; also La Laguna–Teide 30 Dec"},
+ "sa-calobra":{date:"2026-04-04",note:"check — Coll dels Reis tagged"},
+ "puig-major":{date:"2026-04-03",note:"Túnel de Monnàber"},
+ "coll-soller":{date:"2026-04-03",note:""},
+ "sa-batalla":{date:"2026-04-03",note:""},
+ "femenia":{date:"2026-04-02",note:""},
+ "rates":{date:"2026-02-27",note:""},
+ "bernia":{date:"2026-02-27",note:""},
+ "cauberg":{date:"2026-04-18",note:"check — Amstel Gold route"},
+ "vaalserberg":{date:"2026-04-18",note:"Amstel Gold Race"}
+};
+
+let state={done:{},custom:[]};
+let filter={region:"all",q:"",onlyLeft:false};
+
+/* ============ storage ============ */
+/* Uses Claude's artifact storage when present, the browser's own
+   storage when the file is opened on its own. */
+const store={
+  async get(){
+    if(window.storage){const r=await window.storage.get(KEY);return r&&r.value?r.value:null;}
+    return localStorage.getItem(KEY);
+  },
+  async set(v){
+    if(window.storage)return window.storage.set(KEY,v);
+    localStorage.setItem(KEY,v);
+  }
+};
+async function load(){
+  let found=false;
+  try{
+    const v=await store.get();
+    if(v){const p=JSON.parse(v);state.done=p.done||{};state.custom=p.custom||[];found=true;}
+  }catch(e){/* first run: nothing saved yet */}
+  if(!found){state.done=JSON.parse(JSON.stringify(SEED));save();}
+}
+let saveTimer=null;
+function save(){
+  clearTimeout(saveTimer);
+  saveTimer=setTimeout(async()=>{
+    try{await store.set(JSON.stringify(state));}
+    catch(e){toast("Could not save — try again");}
+  },350);
+}
+function toast(msg){
+  const el=document.getElementById("status");
+  el.textContent=msg;el.classList.add("show");
+  clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove("show"),1900);
+}
+
+/* ============ helpers ============ */
+const all=()=>CLIMBS.concat(state.custom);
+const gain=c=>Math.round(c.km*10*c.pct);
+const isDone=id=>!!state.done[id];
+const fmt=n=>n.toLocaleString("en-GB").replace(/,/g," ");
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[m]));
+
+/* ============ skyline ============ */
+function drawSkyline(){
+  const svg=document.getElementById("skyline");
+  const list=all();
+  const maxAlt=Math.max(...list.map(c=>c.alt));
+  const H=200,BASE=190;
+  let x=0;const parts=[];
+  list.forEach(c=>{
+    const w=Math.max(14,Math.min(90,c.km*2.6));
+    const h=Math.pow(c.alt/maxAlt,0.6)*170+8;
+    const pts=`${x},${BASE} ${x+w/2},${BASE-h} ${x+w},${BASE}`;
+    parts.push(`<polygon class="peak ${isDone(c.id)?"peak-in":"peak-out"}" points="${pts}" tabindex="0" role="button"
+      data-id="${c.id}" data-label="${esc(c.name)} · ${fmt(c.alt)} m"><title>${esc(c.name)} — ${fmt(c.alt)} m</title></polygon>`);
+    x+=w*0.72;
+  });
+  svg.setAttribute("viewBox",`0 0 ${Math.round(x+90)} ${H}`);
+  svg.setAttribute("preserveAspectRatio","xMidYMax meet");
+  svg.innerHTML=`<line x1="0" y1="190" x2="${Math.round(x+90)}" y2="190" stroke="#3A5462" stroke-width="1.5"/>`+parts.join("");
+  svg.querySelectorAll(".peak").forEach(p=>{
+    const show=()=>document.getElementById("hoverName").textContent=p.dataset.label;
+    p.addEventListener("mouseenter",show);p.addEventListener("focus",show);
+    p.addEventListener("click",()=>jumpTo(p.dataset.id));
+    p.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();jumpTo(p.dataset.id);}});
+  });
+  svg.addEventListener("mouseleave",()=>document.getElementById("hoverName").textContent="Hover a peak to name it");
+}
+function jumpTo(id){
+  filter={region:"all",q:"",onlyLeft:false};
+  document.getElementById("q").value="";
+  render();
+  const el=document.getElementById("card-"+id);
+  if(el){el.scrollIntoView({behavior:"smooth",block:"center"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),800);}
+}
+
+/* ============ tally ============ */
+function drawTally(){
+  const list=all(),d=list.filter(c=>isDone(c.id));
+  const metres=d.reduce((s,c)=>s+gain(c),0);
+  const high=d.length?Math.max(...d.map(c=>c.alt)):0;
+  const longest=d.length?Math.max(...d.map(c=>c.km)):0;
+  document.getElementById("tally").innerHTML=`
+    <div><div class="n">${d.length}<span style="font-size:.5em;color:var(--sage)"> / ${list.length}</span></div><div class="l">Climbs ridden</div></div>
+    <div><div class="n">${fmt(metres)}</div><div class="l">Vertical metres</div></div>
+    <div><div class="n">${high?fmt(high)+" m":"—"}</div><div class="l">Highest summit</div></div>
+    <div><div class="n">${longest?longest.toFixed(1)+" km":"—"}</div><div class="l">Longest ascent</div></div>`;
+  document.getElementById("eyebrow").textContent=`${list.length} climbs on the list · ${d.length} marked`;
+  document.getElementById("rangeTotal").innerHTML=`<b>${d.length}</b> peaks filled`;
+  document.getElementById("foot").textContent="Saved on this device. Marks stay between visits.";
+}
+
+/* ============ cards ============ */
+function ramp(pct,done){
+  const s=Math.min(1,pct/16),y=26-s*22;
+  return `<svg viewBox="0 0 100 26" preserveAspectRatio="none" aria-hidden="true">
+    <polygon points="0,26 100,${y.toFixed(1)} 100,26" fill="${done?"#C8102E":"#C6CDC4"}"/></svg>`;
+}
+function dots(){
+  let c="";const pos=[[10,10],[30,6],[44,20],[16,32],[36,40],[8,48],[46,44],[24,22]];
+  pos.forEach(p=>c+=`<circle cx="${p[0]}" cy="${p[1]}" r="4.6" fill="#C8102E"/>`);
+  return `<svg class="dots" viewBox="0 0 56 56" aria-hidden="true">${c}</svg>`;
+}
+function card(c){
+  const done=isDone(c.id),rec=state.done[c.id]||{};
+  return `<article class="plaque ${done?"done":""}" id="card-${c.id}">
+    ${done?dots():""}
+    <div class="band"><span>${esc(c.region)}</span><span class="flag">${c.flag||"📍"}</span></div>
+    <h3 class="pname">${esc(c.name)}</h3>
+    <p class="pside">${esc(c.side||"")}</p>
+    <div class="stats">
+      <div><div class="v">${c.km.toFixed(1)}</div><div class="k">km</div></div>
+      <div><div class="v">${c.pct.toFixed(1)}%</div><div class="k">average</div></div>
+      <div><div class="v">${fmt(c.alt)}</div><div class="k">summit m</div></div>
+      <div><div class="v">${fmt(gain(c))}</div><div class="k">metres up</div></div>
+    </div>
+    <div class="ramp">${ramp(c.pct,done)}</div>
+    <div class="act">
+      <button class="mark" data-toggle="${c.id}">${done?"Ridden — unmark":"Mark as ridden"}</button>
+      ${c.customId?`<button class="del" data-del="${c.id}" title="Remove this climb" aria-label="Remove ${esc(c.name)}">×</button>`:""}
+    </div>
+    ${done?`<div class="log">
+      <input type="date" value="${rec.date||""}" data-date="${c.id}" aria-label="Date ridden">
+      <input type="text" value="${esc(rec.note||"")}" placeholder="Time, weather, who with…" data-note="${c.id}" aria-label="Note">
+    </div>`:""}
+  </article>`;
+}
+function render(){
+  const list=all().filter(c=>{
+    if(filter.region!=="all"&&c.region!==filter.region)return false;
+    if(filter.onlyLeft&&isDone(c.id))return false;
+    if(filter.q){const q=filter.q.toLowerCase();
+      if(!(c.name+" "+(c.side||"")+" "+c.region).toLowerCase().includes(q))return false;}
+    return true;
+  });
+  const box=document.getElementById("list");
+  if(!list.length){box.innerHTML=`<p class="empty">Nothing matches that. Clear the search or pick another region.</p>`;return;}
+  const regions=[...new Set(list.map(c=>c.region))];
+  box.innerHTML=regions.map(r=>{
+    const cs=list.filter(c=>c.region===r),n=cs.filter(c=>isDone(c.id)).length;
+    return `<section class="region"><h2>${esc(r)}</h2><span class="rule"></span><span class="cnt">${n}/${cs.length}</span></section>
+      <div class="grid">${cs.map(card).join("")}</div>`;
+  }).join("");
+}
+
+/* ============ chips ============ */
+function drawChips(){
+  const rs=["all",...new Set(all().map(c=>c.region))];
+  document.getElementById("chips").innerHTML=rs.map(r=>
+    `<button class="chip" data-region="${esc(r)}" aria-pressed="${filter.region===r}">${r==="all"?"Everything":esc(r)}</button>`).join("");
+}
+
+/* ============ events ============ */
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-toggle]");
+  if(t){
+    const id=t.dataset.toggle;
+    if(isDone(id)){delete state.done[id];toast("Unmarked");}
+    else{state.done[id]=({date:new Date().toISOString().slice(0,10),note:""});toast("Marked as ridden");}
+    save();render();drawTally();drawSkyline();return;
+  }
+  const d=e.target.closest("[data-del]");
+  if(d){
+    const id=d.dataset.del;
+    state.custom=state.custom.filter(c=>c.id!==id);delete state.done[id];
+    save();render();drawTally();drawSkyline();toast("Removed");return;
+  }
+  const ch=e.target.closest("[data-region]");
+  if(ch){filter.region=ch.dataset.region;drawChips();render();return;}
+});
+document.addEventListener("change",e=>{
+  const dt=e.target.dataset.date,nt=e.target.dataset.note;
+  if(dt&&state.done[dt]){state.done[dt].date=e.target.value;save();}
+  if(nt&&state.done[nt]){state.done[nt].note=e.target.value;save();}
+});
+document.getElementById("q").addEventListener("input",e=>{filter.q=e.target.value.trim();render();});
+document.getElementById("onlyLeft").addEventListener("click",e=>{
+  filter.onlyLeft=!filter.onlyLeft;e.currentTarget.setAttribute("aria-pressed",filter.onlyLeft);render();});
+document.getElementById("addForm").addEventListener("submit",e=>{
+  e.preventDefault();const f=e.currentTarget;
+  const c={id:"own-"+Date.now(),customId:true,name:f.name.value.trim(),side:f.side.value.trim(),
+    km:parseFloat(f.km.value),pct:parseFloat(f.pct.value),alt:parseInt(f.alt.value,10),
+    region:"My own climbs",flag:"📍"};
+  if(!c.name||!(c.km>0)||!(c.pct>0))return;
+  state.custom.push(c);save();f.reset();drawChips();render();drawTally();drawSkyline();
+  toast("Added to the list");
+});
+document.getElementById("backup").addEventListener("click",()=>{
+  const blob=new Blob([JSON.stringify(state,null,1)],{type:"application/json"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="col-collection.json";a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  toast("Backup downloaded");
+});
+document.getElementById("restore").addEventListener("click",()=>document.getElementById("restoreFile").click());
+document.getElementById("restoreFile").addEventListener("change",e=>{
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=()=>{
+    try{
+      const p=JSON.parse(r.result);
+      if(!p||typeof p!=="object"||!p.done)throw 0;
+      state.done=p.done;state.custom=p.custom||[];
+      save();drawChips();render();drawTally();drawSkyline();toast("Marks restored");
+    }catch(err){toast("That file wasn't a backup");}
+  };
+  r.readAsText(f);e.target.value="";
+});
+document.getElementById("reset").addEventListener("click",()=>{
+  if(!confirm("Clear every mark? Your added climbs stay on the list."))return;
+  state.done={};save();render();drawTally();drawSkyline();toast("All marks cleared");
+});
+
+/* ============ go ============ */
+(async()=>{await load();drawChips();drawTally();drawSkyline();render();})();
+</script>
+</body>
+</html>
